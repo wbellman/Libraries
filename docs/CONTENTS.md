@@ -13,7 +13,9 @@
   - [docs](../Library.Authentication/docs/)
     - [CORE_CONCEPTS.md](../Library.Authentication/docs/CORE_CONCEPTS.md)
 - [Library.Operations](../Library.Operations/)
-  - [README.md](../Library.Operations/README.md) *(not currently present)*
+  - [README.md](../Library.Operations/README.md)
+  - [docs](../Library.Operations/docs/)
+    - [CORE_CONCEPTS.md](../Library.Operations/docs/CORE_CONCEPTS.md)
 - [Tools](../Tools/)
   - [Tools.Configuration.Reader](../Tools/Tools.Configuration.Reader/)
     - [README.md](../Tools/Tools.Configuration.Reader/README.md) *(not currently present)*

@@ -23,7 +23,11 @@ public class HttpGoal(
     /// <summary>
     /// Represents an HTTP 201 Created status.
     /// </summary>
-    public class Created() : HttpGoal(HttpStatusCode.Created);
+    /// <param name="location">Where the created resource can be fetched, sent as the Location header. Optional.</param>
+    public class Created(string? location = null) : HttpGoal(HttpStatusCode.Created)
+    {
+        public string? Location { get; } = location;
+    }
 
     /// <summary>
     /// Represents an HTTP 202 Accepted status.
@@ -35,7 +39,7 @@ public class HttpGoal(
     /// </summary>
     public class NoContent() : HttpGoal(HttpStatusCode.NoContent);
     
-    public static Created WasCreated() => new Created();
+    public static Created WasCreated(string? location = null) => new(location);
     public static Accepted WasAccepted() => new Accepted();
     public static NoContent ReturnsNoContent() => new NoContent();
 }

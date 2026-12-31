@@ -9,6 +9,11 @@ on:
       package_url:
         required: true
         type: string
+      major_version:
+        description: "First number of the package version. Raise it for a breaking change."
+        required: false
+        type: string
+        default: "1"
     outputs:
       package_version:
         description: "Generated package version"
@@ -30,7 +35,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '10.0.x'
 
       - name: Authenticate with GitHub NuGet
         run: |
@@ -47,7 +52,7 @@ jobs:
           DAY_OF_YEAR=$(date +%j)
           HOUR=$(date +%H)
           MINUTE=$(date +%M)
-          VERSION=1.${YEAR}.${DAY_OF_YEAR}.${HOUR}${MINUTE}
+          VERSION=${{ inputs.major_version }}.${YEAR}.${DAY_OF_YEAR}.${HOUR}${MINUTE}
           echo "VERSION=$VERSION" >> $GITHUB_ENV
           echo "SHA=$SHA" >> $GITHUB_ENV
 

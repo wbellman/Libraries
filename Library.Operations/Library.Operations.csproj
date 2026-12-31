@@ -1,23 +1,20 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <TargetFramework>net8.0</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <!-- Turns on the trimming and AOT analyzers, so that trimmed clients can use this library. -->
+        <IsAotCompatible>true</IsAotCompatible>
 
-        <!-- Version Information -->
-        <DomainVersion>1</DomainVersion>
-        <Year>$([System.DateTime]::Now.Year)</Year>
-        <Month>$([System.DateTime]::Now.Month)</Month>
-        <Day>$([System.DateTime]::Now.Day)</Day>
-        <BuildNumber>$(Month)$(Day)</BuildNumber>
-        <Revision>$([System.DateTime]::Now.Hour)$([System.DateTime]::Now.Minute)</Revision>
-        <Version>$(DomainVersion).$(Year).$(BuildNumber).$(Revision)</Version>
+        <!-- CI sets the real version. Anything else is visibly a local build. -->
+        <Version>2.0.0-local</Version>
 
         <PackageId>LogicalArtisan.Library.Operations</PackageId>
-
-        <LangVersion>default</LangVersion>
-
+        <Description>Outcome&lt;T&gt;: success-or-error results with composable steps, typed errors, and goals.</Description>
         <Authors>Will Bellman</Authors>
-
+        <RepositoryUrl>https://github.com/wbellman/Libraries</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
     </PropertyGroup>
 </Project>

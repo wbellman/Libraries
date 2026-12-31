@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'Library.Operations/**'
+      - 'tests/Library.Operations.Tests/**'
       - '.github/workflows/library-operations.yml'
       - '.github/workflows/_build_publish.yml'
     branches:
@@ -18,4 +19,5 @@ jobs:
     uses: ./.github/workflows/_build_publish.yml
     with:
       library_name: "Library.Operations"
+      major_version: "2"
       package_url: "https://nuget.pkg.github.com/wbellman/index.json"
