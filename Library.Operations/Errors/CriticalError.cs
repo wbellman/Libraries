@@ -1,9 +1,8 @@
-﻿using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using Library.Operations.Errors.Models;
 
 namespace Library.Operations.Errors;
 
+/// <summary>Something went wrong that the caller can't fix, usually an exception caught by <c>Attempt</c>.</summary>
 public class CriticalError(
     string message,
     Exception? caughtException = null,
@@ -15,42 +14,13 @@ public class CriticalError(
     message, severity, caller, filename, lineNumber
 )
 {
-    public Exception? CaughtException { get; set; } = caughtException;
+    public Exception? CaughtException { get; } = caughtException;
 
     [MemberNotNullWhen(true, nameof(CaughtException))]
     public bool Excepted => CaughtException is not null;
 
     public override string ToString()
-    {
-        var toString = base.ToString();
-
-        if (!Excepted)
-        {
-            return toString;
-        }
-
-        var method = CaughtException.TargetSite?.Name;
-
-        var frame = new StackTrace(
-            CaughtException,
-            true
-        ).GetFrame(0);
-
-        var file = "UNKNOWN FILE";
-        var line = -1;
-
-        if (frame != null)
-        {
-            file = frame.GetFileName();
-            line = frame.GetFileLineNumber();
-        }
-
-        var callsite = new Callsite(method, file, line);
-
-        toString += $"{toString} (EXCEPTED) \n" +
-                    $" EXCEPTION => {CaughtException.GetType().Name} :: {CaughtException} -> {callsite}";
-        ;
-
-        return toString;
-    }
+        => Excepted
+            ? $"{base.ToString()} (EXCEPTED)\n EXCEPTION => {CaughtException}"
+            : base.ToString();
 }

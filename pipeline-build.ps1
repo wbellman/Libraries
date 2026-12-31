@@ -55,10 +55,17 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "dotnet build failed" }
 
     # Run tests if not skipped
-    if (-not $SkipTests) {
+    $testProject = "../tests/$LibraryName.Tests/$LibraryName.Tests.csproj"
+    if ($SkipTests) {
+        Write-Host "⏭️ Skipping tests."
+    }
+    elseif (Test-Path $testProject) {
         Write-Host "🧪 Running tests..."
-        dotnet test --no-build --configuration Release
+        dotnet test --project $testProject --configuration Release /p:Version="$packageVersion"
         if ($LASTEXITCODE -ne 0) { throw "Tests failed" }
+    }
+    else {
+        Write-Host "⚠️ $LibraryName has no tests."
     }
 
     # Package NuGet

@@ -1,31 +1,29 @@
-﻿using System.Collections.Generic;
 using System.Text;
-using Library.Operations.Outcomes;
 
 namespace Library.Operations.Errors;
 
-public class ComplexError<T>(
-    List<FailureOutcome<T>> failures,
+/// <summary>Several errors reported together, for example when <c>Combine</c> finds more than one failure.</summary>
+public class ComplexError(
+    IReadOnlyList<Error> errors,
     Severity severity = Severity.Error,
     [CallerMemberName] string? caller = null,
     [CallerFilePath] string? filename = null,
     [CallerLineNumber] int lineNumber = -1
 ) : Error(
-    BuildComplexErrorMessage(failures),
+    Describe(errors),
     severity, caller, filename, lineNumber
 )
 {
-    private static string BuildComplexErrorMessage(List<FailureOutcome<T>> failures)
+    public IReadOnlyList<Error> Errors { get; } = errors;
+
+    private static string Describe(IReadOnlyList<Error> errors)
     {
         var message = new StringBuilder();
-        message.AppendLine($"Detected {failures.Count} failures:");
-        foreach (var failure in failures)
+        message.AppendLine($"Detected {errors.Count} failures:");
+        foreach (var error in errors)
         {
-            message.AppendLine($" -> {failure.Value.Message}");
+            message.AppendLine($" -> {error.Message}");
         }
-
         return message.ToString();
     }
-
-    public List<FailureOutcome<T>> CollectedFailures { get; } = failures;
 }

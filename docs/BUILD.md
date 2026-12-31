@@ -16,7 +16,8 @@ What it does:
   - `feature/*` or `hotfix/*` → `prerelease`
   - `release/*` → `rc`
   - all others → no suffix
-- runs `dotnet restore`, `dotnet build --configuration Release`, `dotnet test` (unless skipped), and `dotnet pack`
+- runs `dotnet restore`, `dotnet build --configuration Release`, the library's tests (unless skipped), and `dotnet pack`
+- looks for those tests in `tests/<LibraryName>.Tests`, and says so when a library has none
 - writes a failure and exits non-zero on any failed step
 
 > TODO(wbellman): why — explain the intended branch-to-version-suffix strategy and release process constraints.
@@ -26,13 +27,13 @@ What it does:
 ### `/.github/workflows/_build.yml`
 
 Reusable workflow (`workflow_call`) that:
-- requires `library_name` and `package_url` inputs
-- checks out the repo and installs .NET 9 SDK
+- requires `library_name` and `package_url` inputs, and takes an optional `major_version` (default `1`)
+- checks out the repo and installs .NET 10 SDK
 - adds the GitHub Packages NuGet source with `${{ secrets.GITHUB_TOKEN }}`
-- calculates a timestamped version (`1.<yy>.<dayOfYear>.<hour><minute>`) and short SHA
+- calculates a timestamped version (`<major_version>.<yy>.<dayOfYear>.<hour><minute>`) and short SHA
 - invokes `pipeline-build.ps1` with `-GitHubCI` and the computed values
 
-> TODO(wbellman): why — explain why CI uses .NET 9 SDK while projects currently target `net8.0`.
+`Library.Operations` targets `net10.0`; the other projects target `net8.0`, which the .NET 10 SDK also builds.
 
 ### `/.github/workflows/_build_publish.yml`
 
@@ -51,11 +52,13 @@ All pushes use the configured `package_url` and `${{ secrets.GITHUB_TOKEN }}`.
 Triggered on pushes to `main`, `develop`, `feature/**`, `release/**`, and `hotfix/**`
 when files change under:
 - `Library.Operations/**`
+- `tests/Library.Operations.Tests/**`
 - `/.github/workflows/library-operations.yml`
 - `/.github/workflows/_build_publish.yml`
 
 It calls `/_build_publish.yml` with:
 - `library_name: "Library.Operations"`
+- `major_version: "2"`
 - GitHub Packages URL for `wbellman`
 
 ### `/.github/workflows/library-authentication.yml`
